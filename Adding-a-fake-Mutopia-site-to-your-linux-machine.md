@@ -92,12 +92,15 @@ First decide on a name and add it as an alias to your localhost in `etc/hosts`. 
 127.0.0.1	www.fake-mutopia.org
 #...
 ```
-All that is left to do is edit your site configuration and add this name as `ServerName`.
+All that is left to do is edit your site configuration and add this name as `ServerName` and restart your server.
 ```bash
+$ vi mydefault.conf
+# ... add ServerName just above ServerAdmin
 $ grep fake-mutopia mydefault.conf
 	ServerName fake-mutopia.org
 	DocumentRoot /var/www/fake-mutopia
 	ScriptAlias /cgi-bin/ /var/www/fake-mutopia/cgibin/
 	<Directory /var/www/fake-mutopia/cgibin>
+$ sudo service apache2 restart
 ```
 Note that we added it without the `www` prefix. This will allow us to use the bare name for locating the website. Taking your browser to `fake-mutopia.org` or `www.fake-mutopia.org` should display your test page.
