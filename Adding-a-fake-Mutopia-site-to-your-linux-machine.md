@@ -1,5 +1,5 @@
 #Overview
-This was done on Ubuntu 14.04.3 LTS. I've described this in two sections; the first is a short bit about installing an `Apache2` server on Ubuntu and the second is about creating a fake site on your local machine that looks and acts like the MutopiaProject website. The `Apache2` install is short since it is described in detail elsewhere.
+This was done on Ubuntu 14.04.3 LTS and I describe it in two sections; the first is a short bit about installing an `Apache2` server on Ubuntu and the second is about creating a fake site on your local machine that looks and acts like the MutopiaProject website. The `Apache2` install is short since it is described in detail elsewhere.
 
 You will need root access (be in the `sudo` group) on your machine.
 
@@ -82,3 +82,22 @@ sudo cat >index.html
 sudo service apache2 restart
 ```
 Now take your browser to `localhost` and you should see your test sentence.
+
+###Using a virtual host to make something other than localhost
+Follow the instructions here if you want to create a virtual host on your machine pointing to your test web site. This is handy if you are using `localhost` for some other purpose. Apache2 comes with virtual host capability by default and it is possible to serve several virtual hosts.
+
+First decide on a name and add it as an alias to your localhost in `etc/hosts`. `localhost` should be first in this file and your new name should be added after that. After editing,
+```bash
+127.0.0.1	localhost
+127.0.0.1	www.fake-mutopia.org
+#...
+```
+All that is left to do is edit your site configuration and add this name as `ServerName`.
+```bash
+$ grep fake-mutopia mydefault.conf
+	ServerName fake-mutopia.org
+	DocumentRoot /var/www/fake-mutopia
+	ScriptAlias /cgi-bin/ /var/www/fake-mutopia/cgibin/
+	<Directory /var/www/fake-mutopia/cgibin>
+```
+Note that we added it without the `www` prefix. This will allow us to use the bare name for locating the website. Taking your browser to `fake-mutopia.org` or `www.fake-mutopia.org` should display your test page.
