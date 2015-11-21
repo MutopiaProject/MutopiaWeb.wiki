@@ -88,3 +88,13 @@ You may want to have Apache Monitor start every time the system starts.
 We will now create a virtual host that the fake Mutopia website will reside in.  To do this we will change several configuration files.  You will probably need to launch your favorite text editor (Notepad works fine) as Administrator.
 
 First, we'll need a place to put the virtual hosts.  There isn't a good predefined place to put them, so I recommend creating a top-level folder called `C:\vhosts`.  You can put virtual hosts anywhere, but be careful about access permissions and spaces in the path name.
+
+- Create a subfolder inside `C:\vhosts` called `fake-mutopia`.
+- Open `C:\WINDOWS\system32\drivers\etc\hosts` in a text editor.  Add the line `127.0.0.1    fake-mutopia` to the end.  Save and close.
+- Open the main Apache configuration file, `httpd.conf`, in a text editor. It's in the Apache conf folder, for instance, `C:\Apache24\conf\httpd.conf`.
+- `Ctrl-F` and find the text `Virtual hosts`, around line 500.  Under it is a line that is commented out: `#Include conf/extra/httpd-vhosts.conf`.  Remove the `#`.  Save and close.
+- Open `httpd-vhosts.conf` in a text editor.  It's usually in `C:\Apache24\conf\extra`.
+- There's a blank line around line 15.  Add these lines there:
+    <Directory C:/vhosts>
+        Require all granted
+    </Directory>
