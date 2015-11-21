@@ -96,9 +96,10 @@ First, we'll need a place to put the virtual hosts.  There isn't a good predefin
 - Open `httpd-vhosts.conf` in a text editor.  It's usually in `C:\Apache24\conf\extra`.
 - There's a blank line around line 15, after all the comments (lines that start with `#`).  Add these lines there:
 
-    > <Directory C:/vhosts>  
-    >     Require all granted  
-    > </Directory>
-     
+```html
+<Directory C:/vhosts>  
+    Require all granted  
+</Directory>
+```
 
 - Next thing here
