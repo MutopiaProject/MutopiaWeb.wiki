@@ -20,11 +20,15 @@ If you have the ability to compile C source code, you can go to [the Apache HTTP
 
 - Get to a command prompt and `cd` to the `Apache24\bin` folder.  Type `httpd` to run the HTTP Server.
 
+If you get a message from Windows Firewall about letting httpd.exe through, allow it.
+
 If you get errors (and you probably will on Windows 10) we will deal with them next.  If not, skip to *Display the Test Web Page*
 
 If your error messages include this text, `could not bind to address 0.0.0.0:80`, then something (maybe the OS kernel) is already on port 80.  To change the port that the HTTP server run on, skip to *Change Port 80 in the Configuration File*.  To free up port 80, continue here.
 
-It should be noted that Windows 10 uses port 80 to do web searches, so if you want to keep this ability, check the port number in your configuration file instead.
+It should be noted that Windows 10 uses port 80 to do web searches, so if you want to keep this ability, change the port number in your configuration file instead.
+
+### Free Up Port 80 ###
 
 - Go to a command prompt and type `netstat -ao | more`.  You can type `Ctrl-C` to stop `more`.
 
@@ -58,9 +62,25 @@ You should see the Apache Haus startup page.  The words `It Works!` will be disp
 
 ### Install the Server as a Service ###
 
+You probably want to run the HTTP server as a service.  This way you don't have to open a command prompt to start `httpd`.
+
+- Start a command prompt as the Administrator.
+- `cd` to `Apache24/bin`
+- Type `httpd -k install`
+
+The install process will test your config file.  If you don't see any error messages, the install succeeded. 
+
 ## Apache Monitor ##
 
-- (Start using shortcut)
-- (Start at Startup)
+The Apache Monitor is a little windows program that runs in your system tray. You can see quickly if the HTTP Server is running or not.  You can start and stop the server, or launch Windows Services (the service name is `Apache2.4`).
+
+- To create a desktop shortcut, open `Apache24\bin` in File Explorer
+- Right-click on the ApacheMonitor.exe file and Send to Desktop
+
+You may want to have Apache Monitor start every time the system starts.
+
+- Right-click on the Start button.  Select Run.
+- Type `shell:startup`.  This will start a File Explorer in your Startup folder.
+- Drag and drop, or create, a shortcut to ApacheMonitor.exe.
 
 # Installing the Local (Fake) Mutopia Website #
