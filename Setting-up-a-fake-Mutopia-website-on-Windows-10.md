@@ -83,4 +83,8 @@ You may want to have Apache Monitor start every time the system starts.
 - Type `shell:startup`.  This will start a File Explorer in your Startup folder.
 - Drag and drop, or create, a shortcut to ApacheMonitor.exe.
 
-# Installing the Local (Fake) Mutopia Website #
+# Creating a Local (Fake) Mutopia Website #
+
+We will now create a virtual host that the fake Mutopia website will reside in.  To do this we will change several configuration files.  You will probably need to launch your favorite text editor (Notepad works fine) as Administrator.
+
+First, we'll need a place to put the virtual hosts.  There isn't a good predefined place to put them, so I recommend creating a top-level folder called `C:\vhosts`.  You can put virtual hosts anywhere, but be careful about access permissions and spaces in the path name.
