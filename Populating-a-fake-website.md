@@ -36,7 +36,7 @@ PATH=$PATH:$MUTOPIA_WEB/UsefulScripts
 *n.b. At some point we may want to install `UsefulScripts` into `bin`.*
 
 ##Putting it together
-Now we are going to take a little shortcut to build our mini-archive. In the real world the entire archive is kept in a built state and the website references pieces within it. New pieces are added with new LilyPond compiles but the archive isn't *automatically* updated. This means the archive represents a large number of LilyPond versions and, if you are like most people, it is likely you only have one or two versions of the compiler handy. Basically, we aren't going to worry about trying to build the piece with the proper LilyPond version, we're simply going to build it with the latest compiler we have. This should be at least LilyPond 2.18.2.
+Now we are going to take a little shortcut to build our mini-archive. In the real world the entire archive is kept in a built state and the website references pieces within it. New pieces are added with new LilyPond versions but the archive isn't *automatically* updated when the compiler advances. This means the archive represents a large number of LilyPond versions and, if you are like most people, it is likely you only have one or two versions of the compiler handy. Basically, we aren't going to worry about trying to build the piece with its specified LilyPond version, we're simply going to build it with the latest compiler we have. The compiler version you choose for this purpose should be as high as you are willing to deal with. If it is not high enough you will have to do some manually filtering. This will become obvious as you go through these steps.
 
 So pick at least 25 pieces to build. And, because we are testing the site, do yourself a favor and don't pick orchestral pieces. Think Gershwin, not Debussy or Chopin, piano or guitar studies if possible. I'm partial to guitar since it is a single staff and usually just one or two pages. Until you are familiar with the build process, I would recommend doing the simpler single file builds --- those not in `-lys` folders.
 
@@ -44,7 +44,7 @@ You can pick and choose yourself but here is a relatively easy, script-y way of 
 ```bash
 cd $MUTOPIA_BASE
 touch fake-archive.lis
-find ftp/GiulianiM -name \*.ly -print | head -7 >>fake-archive.lis
+find ftp/CarcassiM -name \*.ly -print | head -7 >>fake-archive.lis
 find ftp/AguadoD -name \*.ly -print | head -7 >>fake-archive.lis
 find ftp/Traditional -name \*.ly -print | head -7 >>fake-archive.lis
 find ftp/CzernyC -name \*.ly -print | head -7 >>fake-archive.lis
@@ -52,20 +52,37 @@ wc -l fake-archive.lis
 ```
 That last command gives a count of the lines and it should be 28. You might need a few extra just in case some are really old versions and are difficult to compile. And you could easily have contributions that are newer than your compiler and you might have to temporarily update your LilyPond compiler. You can try this trick to see what you've got.
 ```bash
+# the number of files at version 2.something
 $ for i in `cat fake-archive.lis`; do grep "\"2\." $i ; done | wc -l
-28
+# at 2.18
 $ for i in `cat fake-archive.lis`; do grep "\"2\.18" $i ; done | wc -l
-14
-$ for i in `cat fake-archive.lis`; do grep "\"2\.19" $i ; done | wc -l
-2
+```
+You get the picture. To get an idea of how many are at 2.19 and see how high our compiler version has to be:
+```bash
 $ for i in `cat fake-archive.lis`; do grep "\"2\.19" $i && echo $i; done
 \version "2.19.7"
 ftp/Traditional/JPM007-O-Edo-Nihonbashi/JPM007-O-Edo-Nihonbashi.ly
 \version "2.19.7"
 ftp/Traditional/JPM077-OkiNoTaisen/JPM077-OkiNoTaisen.ly
 ```
-Meh. They are all at 2.something and 16 of them should compile with a 2.19.7 compiler or better. The above gives you an idea of what you might encounter. You could either process these with a 2.19.7+ compiler or edit the two 2.19.7 entries from `fake-archive.lis`. Your choice. Ready?
+All of them should compile with a 2.19.7 compiler or better. You could either process these with a 2.19.7+ compiler or edit the two 2.19.7 entries from `fake-archive.lis`. Your choice. Ready?
 ```bash
 for i in `cat fake-archive.lis`; do (cd $(dirname $i); mutopia-compile.sh $(basename $i) ) ; done
 ```
-Almost there. If all compilations completed you will have all of the assets you need except for the RDF files.
+Almost there. If all compilations completed you will have all of the assets you need except for the RDF files. This is done with the Mutopia command which should be in your path,
+```bash
+for i in `cat fake-archive.lis`; do (cd $(dirname $i); Mutopia -r $(basename $i) ) ; done
+```
+If you encountered any failures it is not that important as long as you end up with 25 completed builds.
+Now all that is left is to move them to the mini-archive to our $MUTOPIA_WEB location. I'll do this in 2 steps instead a unix one-liner for the sake of simplicity.
+```bash
+for i in `cat fake-archive.lis`; do echo $(dirname $i) >> tmp.lis; done
+tar cf - `cat tmp.lis` | (cd $MUTOPIA_WEB; tar xvf -)
+rm tmp.lis
+```
+
+You could clean up afterwards if you want,
+```bash
+for i in `cat fake-archive.lis`; do (cd $(dirname $i); mutopia-clean.sh ) ; done
+rm fake-archive.lis tmp.lis
+```
