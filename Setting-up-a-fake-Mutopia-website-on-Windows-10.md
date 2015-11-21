@@ -3,21 +3,64 @@
 These steps will guide you through installing an Apache server and a local (fake) Mutopia website.  Basic familiarity with Windows and command prompt is assumed.
 
 # Install Apache HTTP Server #
+
 ## Download and Install Files ##
 
 If you have the ability to compile C source code, you can go to [the Apache HTTP Server download page](https://httpd.apache.org/download.cgi) and download the source there.  However, there are several sites that will provide a binary install for Window.  I will be using [Apache Haus](http://www.apachehaus.com/cgi-bin/download.plx).
 
-* Download the binary appropriate for your machine.
+- Download the binary appropriate for your machine.
 
-* You will need the Visual C++ Redistributable for Visual Studio 2008 if you don't already have it.  You can download and install it from [this Microsoft link](http://www.microsoft.com/downloads/en/details.aspx?FamilyID=A5C84275-3B97-4AB7-A40D-3802B2AF5FC2).
+- You will need the Visual C++ Redistributable for Visual Studio 2008 if you don't already have it.  You can download and install it from [this Microsoft link](http://www.microsoft.com/downloads/en/details.aspx?FamilyID=A5C84275-3B97-4AB7-A40D-3802B2AF5FC2).
 
-* Unzip the Apache HTTP Server file `Apache24` into the root folder, that is, `C:\Apache24\`.  If you unzip it somewhere else, be sure to change all the references in `httpd.conf`.
+- Unzip the Apache HTTP Server file `Apache24` into the root folder, that is, `C:\Apache24\`.  If you unzip it somewhere else, be sure to change `Define SRVROOT "/Apache24"` in `conf\httpd.conf`.
 
 ## Test and Configure ##
 
-* Get to a command prompt and `cd` to the `Apache24\bin` folder.  Type `httpd` to run the HTTP Server.
+### Start the Server ###
 
-If you get errors (and you probably will on Windows 10) we will deal with them next.
+- Get to a command prompt and `cd` to the `Apache24\bin` folder.  Type `httpd` to run the HTTP Server.
 
-* If your error messages include this text, `could not bind to address 0.0.0.0:80`, then something (maybe the OS kernel) is already on port 80.
+If you get errors (and you probably will on Windows 10) we will deal with them next.  If not, skip to *Display the Test Web Page*
 
+If your error messages include this text, `could not bind to address 0.0.0.0:80`, then something (maybe the OS kernel) is already on port 80.  To change the port that the HTTP server run on, skip to *Change Port 80 in the Configuration File*.  To free up port 80, continue here.
+
+It should be noted that Windows 10 uses port 80 to do web searches, so if you want to keep this ability, check the port number in your configuration file instead.
+
+- Go to a command prompt and type `netstat -ao | more`.  You can type `Ctrl-C` to stop `more`.
+
+You will probably see `0.0.0.0:80` in the Local Address column.  Scan over to the PID column and note the number there.
+
+- Start the Task Manager (right-click the Taskbar).
+
+- In Windows 10, click the Details tab.  In other Windows OSs, navigate to the Processes tab and, if necessary, click `View > Select Columns…` to ensure “PID (Process Identifier)” is checked. You can now locate the PID you noted above. The description and properties should help you determine which application is using the port.  
+
+If you recognise the application and you're confident that you don't need it, stop it (for instance, if it's a service) or uninstall it.  If the description column in the Task Manager is `NT Kernel & Services`, do *not* stop the process.  If you don't recognise the application or you are unsure in any way, change the port of your HTTP server, as described below.  Otherwise, go to *Display the Test Web Page*.
+
+### Change Port 80 in the Configuration File ###
+
+First, let's find an open port.
+
+- Go to a command prompt and type `netstat -ao | more`.  You can use Ctrl-C to stop `more`.
+
+We want to use a port we do *not* see in this list.  Ports 81, 8000, 8080, and 8081 are good choices.  Let's assume port 8000 is free.
+
+- Go to `Apache24/conf` and edit `httpd.conf` with your favorite text editor (Notepad is fine).  Change `Listen 80` to `Listen 8000` and `ServerName localhost:80` to `ServerName localhost:8000`.  Save the file.
+
+Now try starting the HTTP server again.
+
+### Display the Test Web Page ###
+
+- Start your favorite web browser.  
+
+- If you haven't changed the port, type `http://localhost` in the address bar. If you have, type `http://localhost:8000` if you're using port 8000.
+
+You should see the Apache Haus startup page.  The words `It Works!` will be displayed prominently. 
+
+### Install the Server as a Service ###
+
+## Apache Monitor ##
+
+- (Start using shortcut)
+- (Start at Startup)
+
+# Installing the Local (Fake) Mutopia Website #
