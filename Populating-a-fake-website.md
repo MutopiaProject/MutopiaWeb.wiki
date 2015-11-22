@@ -40,17 +40,17 @@ Now we are going to take a little shortcut to build our mini-archive. In the rea
 
 So pick at least 25 pieces to build. And, because we are testing the site, do yourself a favor and don't pick orchestral pieces. Think Gershwin, not Debussy or Chopin, piano or guitar studies if possible. I'm partial to guitar since it is a single staff and usually just one or two pages. Until you are familiar with the build process, I would recommend doing the simpler single file builds --- those not in `-lys` folders.
 
-You can pick and choose yourself but here is a relatively easy, script-y way of building a small-ish list of files to build. First build a file of your selections.
+You can pick and choose yourself but here is a relatively easy, script-y way of building a small-ish list of files to build. It uses find to select LilyPond files, removes any that reference `-lys` folders, then trims the list to no more than 7. The output of each command is appended to a file called `fake-archive.lis` which we'll use later for input to other commands.
 ```bash
 cd $MUTOPIA_BASE
 touch fake-archive.lis
-find ftp/CarcassiM -name \*.ly -print | head -7 >>fake-archive.lis
-find ftp/AguadoD -name \*.ly -print | head -7 >>fake-archive.lis
-find ftp/Traditional -name \*.ly -print | head -7 >>fake-archive.lis
-find ftp/CzernyC -name \*.ly -print | head -7 >>fake-archive.lis
+find ftp/ChopinFF -name \*.ly -print | sed /-lys/d | head -7 >>fake-archive.lis
+find ftp/AguadoD -name \*.ly -print | sed /-lys/d | head -7 >>fake-archive.lis
+find ftp/Traditional -name \*.ly -print | sed /-lys/d | head -7 >>fake-archive.lis
+find ftp/CzernyC -name \*.ly -print | sed /-lys/d | head -7 >>fake-archive.lis
 wc -l fake-archive.lis
 ```
-That last command gives a count of the lines and it should be 28. You might need a few extra just in case some are really old versions and are difficult to compile. And you could easily have contributions that are newer than your compiler and you might have to temporarily update your LilyPond compiler. You can try this trick to see what you've got.
+That last command gives a count of the lines and you want it to be over 25. You might need a few extra just in case some are really old versions and are difficult to compile. And you could easily have contributions that are newer than your compiler and you might have to temporarily update your LilyPond compiler. You can try these searches to see what you've got.
 ```bash
 # the number of files at version 2.something
 $ for i in `cat fake-archive.lis`; do grep "\"2\." $i ; done | wc -l
