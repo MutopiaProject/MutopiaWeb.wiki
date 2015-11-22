@@ -9,9 +9,12 @@ You will need:
 - To clone the MutopiaWeb GitHub project to your desktop
 - A Java JDK installed and working on the command line
 - Perl installed and working on the command line
+- Gradle installed, or use `MutopiaWeb\mpcore\gradlew.bat`
 - A working knowledge of the command line and batch files
 
 ## Install the Java JDK
+
+## Install Gradle
 
 ## Install Perl
 
@@ -31,4 +34,24 @@ Build the Perl scripts by following the instructions in [`src/README`](https://g
 
 ### The Java programs
 
-The Java libraries and utilities are now located in a folder called `mpcore` and their build instructions are in [`mpcore/README`](https://github.com/MutopiaProject/MutopiaWeb/tree/master/mpcore). Note that the default java build does not move files into their final location so you will have to do that manually.
+The Java libraries and utilities are now located in a folder called `mpcore` and their build instructions are in [`mpcore/README`](https://github.com/MutopiaProject/MutopiaWeb/tree/master/mpcore). Note that the default Java build does not move files into their final location so you will have to do that manually.
+
+- In File Explorer, go to `MutopiaWeb\mpcore\Mutopia\build`
+- Press `Ctrl-A` or select all folders.
+- Press `Ctrl-C` to copy
+- Navigate up to the MutopiaWeb folder
+- Press `Ctrl-V` to paste the folders
+
+## A minimal archive
+The full MutopiaProject website has almost 2000 published pieces but we only need a minimum of 25 to build a local working website. The MutopiaWeb project only contains the site code and not data so you will have to clone the main site to publish some pieces. Let's assume your clone is in `C:\Users\MyName\Mutopia`. First, let's set a convenient environment variable to point to that location and your MutopiaWeb location:
+
+```cmd
+setx MUTOPIA_BASE C:\Users\MyName\Mutopia
+setx MUTOPIA_WEB C:\Users\MyName\MutopiaWeb
+```
+For these variables to be used, you must exit the command prompt and restart it.  In addition you want to set your path so the various utilities and scripts can be resolved:
+
+```cmd
+setx PATH "%PATH%;%MUTOPIA_WEB%\bin
+setx PATH "%PATH%;%MUTOPIA_WEB%\UsefulScripts
+```
