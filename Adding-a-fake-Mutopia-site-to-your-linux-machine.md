@@ -26,7 +26,7 @@ cd /etc/apache2/sites-available
 sudo a2ensite 000-default
 sudo service apache2 restart
 ```
-You should now see a default Apache message in your browser when you go to `localhost`. If you don't 
+You should now see a default Apache message in your browser when you go to `localhost`.
 
 ##FakeMutopia
 You have many options now. You could either continue testing with a default site or you could create a virtual host with a more specific name. A virtual host is the way to go if you are already running a site from your machine or you just want to keep the MutopiaProject stuff separate.
@@ -104,3 +104,5 @@ $ grep fake-mutopia mydefault.conf
 $ sudo service apache2 restart
 ```
 Note that we added it without the `www` prefix. This will allow us to use the bare name for locating the website. Taking your browser to `fake-mutopia.org` or `www.fake-mutopia.org` should display your test page.
+
+See [this wiki entry](https://github.com/MutopiaProject/MutopiaWeb/wiki/Populating-a-fake-website) to build a small archive for testing.
