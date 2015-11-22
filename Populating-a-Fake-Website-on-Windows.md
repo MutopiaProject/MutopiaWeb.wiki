@@ -45,12 +45,12 @@ The Java libraries and utilities are now located in a folder called `mpcore` and
 ## A minimal archive
 The full MutopiaProject website has almost 2000 published pieces but we only need a minimum of 25 to build a local working website. The MutopiaWeb project only contains the site code and not data so you will have to clone the main site to publish some pieces. Let's assume your clone is in `C:\Users\MyName\Mutopia`. First, let's set a convenient environment variable to point to that location and your MutopiaWeb location:
 
-```bat
+```
 setx MUTOPIA_BASE C:\Users\MyName\Mutopia
 setx MUTOPIA_WEB C:\Users\MyName\MutopiaWeb
 ```
 For these variables to be used, you must exit the command prompt and restart it.  In addition you want to set your path so the various utilities and scripts can be resolved, so add the following to the end of your user PATH variable:
 
-```bat
+```
 %MUTOPIA_WEB%\bin;%MUTOPIA_WEB%\UsefulScripts
 ```
