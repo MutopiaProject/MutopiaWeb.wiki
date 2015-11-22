@@ -102,4 +102,59 @@ First, we'll need a place to put the virtual hosts.  There isn't a good predefin
 </Directory>
 ```
 
-- Next thing here
+(Note that `C:/vhosts` should be wherever you are creating your virtual host folders.)
+
+- Find these comments, around line 30:
+
+```
+# NOTE 
+# First Virtual Host MUST be a shallow duplicate of the main host 
+# in httpd.conf. It will become the default host. Any request coming
+# in that does not match any other VirtualHost's ServerName will be
+# served by this host.
+```
+
+- Remove the text between the `<VirtualHost>` tags (four lines or so) and replace them with this:
+
+```html
+<VirtualHost _default_:8000>
+	DocumentRoot "${SRVROOT}/htdocs"
+	ServerName localhost:8000
+</VirtualHost>
+```
+
+(Two notes: first, `8000` should be the port you configured for your HTTP Server.  Second, this relies on `httpd.conf` having defined a variable `SRVROOT`, which it will have unless you've changed it.  If so, remove `${SRVROOT}` and replace it will the full path to `htdocs`, with forward slashes.)
+
+- At the bottom of the file, add:
+
+```html
+<VirtualHost *:8000>
+  DocumentRoot c:/vhosts/fake-mutopia
+  ServerName fake-mutopia
+</VirtualHost>
+```
+
+(Note that `8000` should be the port and `c:/vhosts/` should be the path to your virtual hosts.)
+
+- Save and close the file.
+- Stop the HTTP Server if it's running (double-click on the ApacheMonitor icon in the systray).
+- To check that the virtual host config file is correct, go to a command prompt, `cd` to `Apache\bin` and type `httpd -S`.  If you don't see any errors, the config file is good.
+- Start the HTTP Server.
+
+Everything should be fine at this point, but if you want to check that your virtual host is working before you download all the Mutopia files, do this:
+
+- Copy the following text and save it to `C:\vhosts\fake-mutopia\index.html`.
+
+```html
+<html>
+<head>
+<title>Fake-Mutopia</title>
+</head>
+<body>
+<h1>It Works</h1>
+This is virtual host fake-mutopia
+</body>
+</html>
+```
+
+- Start your favorite web browser and in the address bar type `http://fake-mutopia` if you are using port 80 or `http://fake-mutopia:8000` if you are using port 8000.  You should see `It Works`.
