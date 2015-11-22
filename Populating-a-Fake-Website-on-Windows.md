@@ -10,13 +10,27 @@ You will need:
 - A Java JDK installed and working on the command line
 - Perl installed and working on the command line
 - Gradle installed, or use `MutopiaWeb\mpcore\gradlew.bat`
-- A working knowledge of the command line and batch files
+- A working knowledge of Windows, the command line, and batch files
 
-## Install the Java JDK
+### A side note about PATH
 
-## Install Gradle
+You can edit environment variables, including PATH, with Control Panel -> System and Security -> System, click Advanced system settings -> Environment Variables.  I recommend creating "home" variables and adding them to your user PATH, for instance, `JAVA_HOME=C:\Program Files\Java\jdk1.8.0_66` and add `%JAVA_HOME%\bin` to your PATH, usually at the end.  This is some when the Java version changes, you only have to change JAVA_HOME and not hunt through your PATH.
 
-## Install Perl
+### Install the Java JDK
+
+- Go to [Oracle's Java download page](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and click on JDK Download.  
+- Install the JDK and JRE runtime.  
+- Create or edit JAVA_HOME to point to the base of where Java is installed, for instance `C:\Program Files\Java\jdk1.8.0_66`.  
+- Add %JAVA_HOME%\bin to your user PATH.
+
+### Install Gradle
+
+- Go to the Gradle download page and download the ZIP file.
+- Unzip the download file.  I like to put all my non-install programs in a folder called `C:\Programs`.
+- Create or edit the variable GRADLE_HOME to point to your installation path, for instance, `C:\Programs\gradle2.9`.
+- Add `%GRADLE_HOME%\bin` to the end of your user PATH variable.
+
+### Install Perl
 
 Strawberry Perl
 
