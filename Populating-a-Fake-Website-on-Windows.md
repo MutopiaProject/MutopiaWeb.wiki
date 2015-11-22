@@ -49,9 +49,8 @@ The full MutopiaProject website has almost 2000 published pieces but we only nee
 setx MUTOPIA_BASE C:\Users\MyName\Mutopia
 setx MUTOPIA_WEB C:\Users\MyName\MutopiaWeb
 ```
-For these variables to be used, you must exit the command prompt and restart it.  In addition you want to set your path so the various utilities and scripts can be resolved:
+For these variables to be used, you must exit the command prompt and restart it.  In addition you want to set your path so the various utilities and scripts can be resolved, so add the following to the end of your user PATH variable:
 
 ```cmd
-setx PATH "%PATH%;%MUTOPIA_WEB%\bin
-setx PATH "%PATH%;%MUTOPIA_WEB%\UsefulScripts
+%MUTOPIA_WEB%\bin;%MUTOPIA_WEB%\UsefulScripts
 ```
