@@ -21,18 +21,18 @@ You can edit environment variables, including PATH, with Control Panel -> System
 - Go to [Oracle's Java download page](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and click on JDK Download.  
 - Install the JDK and JRE runtime.  
 - Create or edit JAVA_HOME to point to the base of where Java is installed, for instance `C:\Program Files\Java\jdk1.8.0_66`.  
-- Add %JAVA_HOME%\bin to your user PATH.
+- Add `%JAVA_HOME%\bin` to the end of your user PATH.
 
 ### Install Gradle
 
-- Go to the Gradle download page and download the ZIP file.
+- Go to the [Gradle download page](http://gradle.org/gradle-download/) and download the ZIP file.
 - Unzip the download file.  I like to put all my non-install programs in a folder called `C:\Programs`.
 - Create or edit the variable GRADLE_HOME to point to your installation path, for instance, `C:\Programs\gradle2.9`.
 - Add `%GRADLE_HOME%\bin` to the end of your user PATH variable.
 
 ### Install Perl
 
-Strawberry Perl
+Download [Strawberry Perl](http://strawberryperl.com/) and install.
 
 ## The scripts
 
@@ -40,7 +40,7 @@ Before we populate the data portion of the website you will need compile the Jav
 
 ### The Perl scripts
 
-Build the Perl scripts by following the instructions in [`src/README`](https://github.com/MutopiaProject/MutopiaWeb/tree/master/src). I found that my Perl installation needed the `XML::XPath` module installed first.
+Build the Perl scripts by following the instructions in [`src/README`](https://github.com/MutopiaProject/MutopiaWeb/tree/master/src). I found that my Perl installation needed the `XML::XPath` module installed first:
 
 - At the command prompt, type `cpan`
 - At the CPAN prompt, type `install XML::XPath`
@@ -57,6 +57,7 @@ The Java libraries and utilities are now located in a folder called `mpcore` and
 - Press `Ctrl-V` to paste the folders
 
 ## A minimal archive
+
 The full MutopiaProject website has almost 2000 published pieces but we only need a minimum of 25 to build a local working website. The MutopiaWeb project only contains the site code and not data so you will have to clone the main site to publish some pieces. Let's assume your clone is in `C:\Users\MyName\Mutopia`. First, let's set a convenient environment variable to point to that location and your MutopiaWeb location:
 
 ```
