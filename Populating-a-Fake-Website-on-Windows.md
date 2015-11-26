@@ -50,7 +50,7 @@ Build the Perl scripts by following the instructions in [`src/README`](https://g
 
 The Java libraries and utilities are now located in a folder called `mpcore` and their build instructions are in [`mpcore/README`](https://github.com/MutopiaProject/MutopiaWeb/tree/master/mpcore). Note that the default Java build does not move files into their final location so you will have to do that manually.
 
-- In File Explorer, go to `MutopiaWeb\mpcore\Mutopia\build\install\Mutopia`
+- In File Explorer, go to `MutopiaWeb\mpcore\core\build\`
 - Press `Ctrl-A` or select all folders.
 - Press `Ctrl-C` to copy
 - Navigate up to the MutopiaWeb folder
