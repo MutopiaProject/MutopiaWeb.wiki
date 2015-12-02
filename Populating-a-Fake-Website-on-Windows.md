@@ -14,7 +14,7 @@ You will need:
 
 ### A side note about PATH
 
-You can edit environment variables, including PATH, with Control Panel -> System and Security -> System, click Advanced system settings -> Environment Variables.  I recommend creating "home" variables and adding them to your user PATH, for instance, `JAVA_HOME=C:\Program Files\Java\jdk1.8.0_66` and add `%JAVA_HOME%\bin` to your PATH, usually at the end.  This is some when the Java version changes, you only have to change JAVA_HOME and not hunt through your PATH.
+You can edit environment variables, including PATH, with Control Panel -> System and Security -> System, click Advanced system settings -> Environment Variables.  I recommend creating "home" variables and adding them to your user PATH, for instance, `JAVA_HOME=C:\Program Files\Java\jdk1.8.0_66` and add `%JAVA_HOME%\bin` to your PATH, usually at the end.  This is so when the Java version changes, you only have to change JAVA_HOME and not hunt through your PATH.
 
 ### Install the Java JDK
 
