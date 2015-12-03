@@ -99,9 +99,12 @@ First, we'll need a place to put the virtual hosts.  There isn't a good predefin
 - There's a blank line around line 15, after all the comments (lines that start with `#`).  Add these lines there:
 
 ```html
-<Directory C:/vhosts>  
-    Require all granted  
+<Directory C:/vhosts>
+	Options Indexes FollowSymLinks
+	AllowOverride All
+	Require all granted
 </Directory>
+
 ```
 
 (Note that `C:/vhosts` should be wherever you are creating your virtual host folders.)
