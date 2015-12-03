@@ -1,10 +1,10 @@
-# Overview #
+# Overview 
 
 These steps will guide you through installing an Apache server and a local (fake) Mutopia website.  Basic familiarity with Windows and command prompt is assumed.
 
-# Install Apache HTTP Server #
+# Install Apache HTTP Server 
 
-## Download and Install Files ##
+## Download and Install Files
 
 If you have the ability to compile C source code, you can go to [the Apache HTTP Server download page](https://httpd.apache.org/download.cgi) and download the source there.  However, there are several sites that will provide a binary install for Window.  I will be using [Apache Haus](http://www.apachehaus.com/cgi-bin/download.plx).
 
@@ -14,9 +14,9 @@ If you have the ability to compile C source code, you can go to [the Apache HTTP
 
 - Unzip the Apache HTTP Server file `Apache24` into the root folder, that is, `C:\Apache24\`.  If you unzip it somewhere else, be sure to change `Define SRVROOT "/Apache24"` in `conf\httpd.conf`.
 
-## Test and Configure ##
+## Test and Configure 
 
-### Start the Server ###
+### Start the Server 
 
 - Get to a command prompt and `cd` to the `Apache24\bin` folder.  Type `httpd` to run the HTTP Server.
 
@@ -28,7 +28,7 @@ If your error messages include this text, `could not bind to address 0.0.0.0:80`
 
 It should be noted that Windows 10 uses port 80 to do web searches, so if you want to keep this ability, change the port number in your configuration file instead.
 
-### Free Up Port 80 ###
+### Free Up Port 80 
 
 - Go to a command prompt and type `netstat -ao | more`.  You can type `Ctrl-C` to stop `more`.
 
@@ -40,7 +40,7 @@ You will probably see `0.0.0.0:80` in the Local Address column.  Scan over to th
 
 If you recognise the application and you're confident that you don't need it, stop it (for instance, if it's a service) or uninstall it.  If the description column in the Task Manager is `NT Kernel & Services`, do *not* stop the process.  If you don't recognise the application or you are unsure in any way, change the port of your HTTP server, as described below.  Otherwise, go to *Display the Test Web Page*.
 
-### Change Port 80 in the Configuration File ###
+### Change Port 80 in the Configuration File 
 
 First, let's find an open port.
 
@@ -52,7 +52,7 @@ We want to use a port we do *not* see in this list.  Ports 81, 8000, 8080, and 8
 
 Now try starting the HTTP server again.
 
-### Display the Test Web Page ###
+### Display the Test Web Page 
 
 - Start your favorite web browser.  
 
@@ -60,7 +60,7 @@ Now try starting the HTTP server again.
 
 You should see the Apache Haus startup page.  The words `It Works!` will be displayed prominently. 
 
-### Install the Server as a Service ###
+### Install the Server as a Service 
 
 You probably want to run the HTTP server as a service.  This way you don't have to open a command prompt to start `httpd`.
 
@@ -70,7 +70,7 @@ You probably want to run the HTTP server as a service.  This way you don't have 
 
 The install process will test your config file.  If you don't see any error messages, the install succeeded. 
 
-## Apache Monitor ##
+## Apache Monitor 
 
 The Apache Monitor is a little windows program that runs in your system tray. You can see quickly if the HTTP Server is running or not.  You can start and stop the server, or launch Windows Services (the service name is `Apache2.4`).
 
@@ -87,7 +87,7 @@ You may want to have Apache Monitor start every time the system starts.
 
 We will now create a virtual host that the fake Mutopia website will reside in.  To do this we will change several configuration files.  You will probably need to launch your favorite text editor (Notepad works fine) as Administrator.
 
-## Configuration Files ##
+## Configuration Files 
 
 First, we'll need a place to put the virtual hosts.  There isn't a good predefined place to put them, so I recommend creating a top-level folder called `C:\vhosts`.  You can put virtual hosts anywhere, but be careful about access permissions and spaces in the path name.
 
@@ -131,8 +131,19 @@ First, we'll need a place to put the virtual hosts.  There isn't a good predefin
 
 ```html
 <VirtualHost *:8000>
-  DocumentRoot c:/vhosts/fake-mutopia
-  ServerName fake-mutopia
+    ServerAdmin your@email.com
+    DocumentRoot c:/vhosts/fake-mutopia
+    ServerName fake-mutopia
+    ScriptAlias /cgibin/ c:/vhosts/fake-mutopia/cgibin/
+	
+    <Directory c:/vhosts/fake-mutopia/cgibin>
+        Options +ExecCGI
+        Require all granted
+        AddHandler cgi-script .cgi
+    </Directory>
+	
+    ErrorLog logs/mu-error.log
+    CustomLog logs/mu-access.log common
 </VirtualHost>
 ```
 
@@ -142,7 +153,7 @@ First, we'll need a place to put the virtual hosts.  There isn't a good predefin
 - Stop the HTTP Server if it's running (double-click on the ApacheMonitor icon in the systray).
 - To check that the virtual host config file is correct, go to a command prompt, `cd` to `Apache\bin` and type `httpd -S`.  If you don't see any errors, the config file is good.
 
-## Testing the Virtual Host ##
+## Testing the Virtual Host
 
 Everything should be fine at this point, but if you want to check that your virtual host is working before you download all the Mutopia files, do this:
 
