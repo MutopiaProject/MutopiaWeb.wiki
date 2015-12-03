@@ -56,7 +56,7 @@ Your finished file should look something like this.
 <VirtualHost *:80>
 	ServerAdmin glenl.glx@gmail.com
 	DocumentRoot /var/www/fake-mutopia
-	ScriptAlias /cgi-bin/ /var/www/fake-mutopia/cgibin/
+	ScriptAlias /cgibin/ /var/www/fake-mutopia/cgibin/
 	<Directory /var/www/fake-mutopia/cgibin>
 		Options +ExecCGI
 		Require all granted
@@ -99,7 +99,7 @@ $ vi mydefault.conf
 $ grep fake-mutopia mydefault.conf
 	ServerName fake-mutopia.org
 	DocumentRoot /var/www/fake-mutopia
-	ScriptAlias /cgi-bin/ /var/www/fake-mutopia/cgibin/
+	ScriptAlias /cgibin/ /var/www/fake-mutopia/cgibin/
 	<Directory /var/www/fake-mutopia/cgibin>
 $ sudo service apache2 restart
 ```
